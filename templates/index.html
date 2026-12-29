@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sriya's Storybook</title>
+  <style>
+    :root {
+      --paper: #FFF8EC;
+      --sky: #BFE3F5;
+      --blossom: #F7C6D9;
+      --ink: #3D2C5E;
+      --rose: #A83E6C;
+      --sage: #A8C9A0;
+      --gold: #E8B85C;
+    }
+    body { background: var(--blossom); font-family: Georgia, serif; }
+    #book { margin: 40px auto; }
+    .page { background: var(--paper); color: var(--ink); text-align: center; }
+    .cover { background: var(--sky); }
+    h1, h2 { color: var(--rose); padding: 0 24px; }
+    p { padding: 0 32px; line-height: 1.6; }
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+  </style>
+</head>
+<body>
+  <div id="book">
+    <div class="page cover"><h1>Storyteller, Inventor, and Explorer</h1></div>
+    <div class="page"><h2>The Kingdom of Winding Woods</h2></div>
+    <div class="page"><h2>Across the Seven Seas</h2></div>
+    <div class="page"><h2>Finding My Voice</h2></div>
+    <div class="page"><h2>The End, for now...</h2></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script>
+    const book = new St.PageFlip(document.getElementById('book'), {
+      width: 400, height: 550, showCover: true
+    });
+    book.loadFromHTML(document.querySelectorAll('.page'));
+  </script>
+</body>
+</html>
+
